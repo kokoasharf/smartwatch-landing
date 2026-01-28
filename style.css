@@ -1,0 +1,268 @@
+/* --- Variables & Reset --- */
+:root {
+    --bg-dark: #0a0a0a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --primary: #6c5ce7;
+    --accent: #a29bfe;
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+    --gradient: linear-gradient(90deg, #6c5ce7, #00d2ff);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Outfit', sans-serif; /* خط انجليزي مودرن */
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Ambient Glow --- */
+.glow-bg {
+    position: fixed;
+    top: -10%;
+    left: -10%; /* Left for LTR */
+    width: 50vw;
+    height: 50vw;
+    background: var(--primary);
+    filter: blur(200px);
+    opacity: 0.2;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a { text-decoration: none; color: white; }
+ul { list-style: none; }
+
+/* --- Glass Nav --- */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 0;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: var(--glass-border);
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 1.8rem; font-weight: 900; letter-spacing: 1px; }
+.logo .dot { color: var(--primary); font-size: 2.5rem; line-height: 0; }
+
+.links { display: flex; gap: 30px; }
+.links a { color: var(--text-muted); transition: 0.3s; font-weight: 500; font-size: 0.95rem; }
+.links a:hover, .links a.active { color: white; }
+
+/* --- Buttons --- */
+.btn-main {
+    background: var(--gradient);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px; /* Space between text and icon */
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(108, 92, 231, 0.5);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 12px 30px;
+    border-radius: 50px;
+    margin-right: 15px; /* Margin right is correct for LTR */
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--bg-dark);
+}
+
+/* --- Hero Section --- */
+.hero {
+    padding-top: 150px;
+    min-height: 100vh;
+    position: relative;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.badge {
+    background: rgba(108, 92, 231, 0.2);
+    color: var(--accent);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin: 20px 0;
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+.stats {
+    margin-top: 50px;
+    display: flex;
+    gap: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+}
+
+.stats h3 { font-size: 2rem; font-weight: 700; }
+.stats p { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* --- Image & Animations --- */
+.hero-img {
+    position: relative;
+    text-align: center;
+}
+
+
+.floating-img {
+    /* 👇👇👇 هو ده الرقم اللي تغيره عشان تكبر أو تصغر الساعة */
+    width: 80%;  
+    /* 👆👆👆 */
+    
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    animation: float 4s ease-in-out infinite;
+}
+
+.float-card {
+    position: absolute;
+    bottom: 10%;
+    left: 0; /* Changed from right to left for variety, or keep right */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    border-radius: 15px;
+    animation: float 4s ease-in-out infinite;
+    animation-delay: 1s;
+}
+/* Move float card to the right side for better balance in LTR */
+.float-card { left: auto; right: 0; } 
+
+.float-card i {
+    font-size: 1.5rem;
+    color: #00d2ff;
+}
+
+/* --- Glass Card --- */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: var(--glass-border);
+}
+
+/* --- Features --- */
+.features { padding: 100px 0; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header h2 { font-size: 2.5rem; font-weight: 700; }
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    padding: 40px;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-10px);
+    border-color: var(--primary);
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+.card h3 { margin-bottom: 10px; font-size: 1.3rem; }
+.card p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 40px;
+    border-top: var(--glass-border);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- Animation Keyframes --- */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-img { margin-top: 50px; order: -1; /* Image on top for mobile */ }
+    .links { display: none; }
+    h1 { font-size: 2.8rem; }
+    .stats { justify-content: center; }
+    .content { display: flex; flex-direction: column; align-items: center; }
+    .float-card { right: 5%; }
+}
